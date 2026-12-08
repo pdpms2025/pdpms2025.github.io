@@ -114,20 +114,21 @@ let rate = 0.8;
 const player = new Audio();
 function setRate(r,b){rate=r;document.querySelectorAll('.rbtn').forEach(x=>x.classList.remove('on'));b.classList.add('on');}
 function play(k){const c=AUD[k];if(!c){return;}try{player.pause();player.src="data:audio/mpeg;base64,"+c;player.playbackRate=rate;player.preservesPitch=true;player.webkitPreservesPitch=true;const p=player.play();if(p&&p.catch)p.catch(()=>{});}catch(e){}}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-play]");if(b)play(decodeURIComponent(b.dataset.play));});
 function esc(s){return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
 
 // STEP1 words
 (function(){
   let h='';
   CFG.words6.forEach(w=>{
-    h+=`<div class="card"><div class="row"><div class="grow"><div class="en">${esc(w[0])}</div><div class="ko">${esc(w[1])}</div><div class="pr">${esc(w[2])}</div></div><button class="play" onclick="play(${JSON.stringify(w[0])})">▶</button></div></div>`;
+    h+=`<div class="card"><div class="row"><div class="grow"><div class="en">${esc(w[0])}</div><div class="ko">${esc(w[1])}</div><div class="pr">${esc(w[2])}</div></div><button class="play" data-play="${encodeURIComponent(w[0])}">▶</button></div></div>`;
   });
   document.getElementById('words').innerHTML=h;
   // listen
   let l='';
   CFG.listen2.forEach(it=>{
     const q=it.v[0];
-    l+=`<div class="card"><div class="ko" style="font-size:15px;color:#16223b;font-weight:700;margin-bottom:6px">${esc(it.ko)}</div><div class="row"><div class="grow"><div class="en">${esc(q)}</div><div class="pr">${esc(it.pr)}</div></div><button class="play" onclick="play(${JSON.stringify(q)})">▶</button></div><div class="tip">${it.tip||''}</div><div class="ans"><div class="lbl">이렇게 답하세요</div><div class="row" style="margin-top:4px"><div class="grow"><div class="en" style="color:#2f5bd8">${esc(it.r)}</div></div><button class="play" onclick="play(${JSON.stringify(it.r)})">▶</button></div></div></div>`;
+    l+=`<div class="card"><div class="ko" style="font-size:15px;color:#16223b;font-weight:700;margin-bottom:6px">${esc(it.ko)}</div><div class="row"><div class="grow"><div class="en">${esc(q)}</div><div class="pr">${esc(it.pr)}</div></div><button class="play" data-play="${encodeURIComponent(q)}">▶</button></div><div class="tip">${it.tip||''}</div><div class="ans"><div class="lbl">이렇게 답하세요</div><div class="row" style="margin-top:4px"><div class="grow"><div class="en" style="color:#2f5bd8">${esc(it.r)}</div></div><button class="play" data-play="${encodeURIComponent(it.r)}">▶</button></div></div></div>`;
   });
   document.getElementById('listen').innerHTML=l;
 })();
@@ -135,7 +136,7 @@ function esc(s){return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replac
 // STEP2 search
 const SEARCH = CFG.search;
 function card(en,pr,ko){
-  return `<div class="card"><div class="row"><div class="grow"><div class="en">${esc(en)}</div><div class="pr">${esc(pr)}</div><div class="ko">${esc(ko)}</div></div><button class="play" onclick="play(${JSON.stringify(en)})">▶</button></div></div>`;
+  return `<div class="card"><div class="row"><div class="grow"><div class="en">${esc(en)}</div><div class="pr">${esc(pr)}</div><div class="ko">${esc(ko)}</div></div><button class="play" data-play="${encodeURIComponent(en)}">▶</button></div></div>`;
 }
 function doSearch(){
   const q=document.getElementById('q').value.trim();
@@ -153,7 +154,7 @@ function doSearch(){
 (function(){
   let h='';
   CFG.patPlay.forEach(p=>{
-    h+=`<div class="card"><div class="row"><div class="grow"><div class="en">${esc(p[0])}</div><div class="ko">${esc(p[1])}</div></div><button class="play" onclick="play(${JSON.stringify(p[0])})">▶</button></div></div>`;
+    h+=`<div class="card"><div class="row"><div class="grow"><div class="en">${esc(p[0])}</div><div class="ko">${esc(p[1])}</div></div><button class="play" data-play="${encodeURIComponent(p[0])}">▶</button></div></div>`;
   });
   CFG.patLock.forEach(p=>{
     h+=`<div class="card lock"><div class="row"><div class="grow"><div class="en">${esc(p[0])}</div><div class="ko">${esc(p[1])}</div></div><span class="lockmark">앱에서</span></div></div>`;
